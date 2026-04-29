@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>partie 2</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #e0eafc, #cfdef3);
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+
+    h1{
+        text-align: center;
+        color: #222;
+        margin-bottom: 30px;
+    }
+
+    h3{
+        background: #4CAF50;
+        color: white;
+        padding: 8px;
+        border-radius: 6px;
+        width: fit-content;
+    }
+
+    .card{
+        background: white;
+        padding: 15px;
+        margin: 15px auto;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        max-width: 500px;
+        transition: 0.3s;
+    }
+
+    .card:hover{
+        transform: translateY(-3px);
+    }
+
+    .info{
+        margin: 5px 0;
+        font-size: 15px;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>Partie 2</h1>
+
+<script>
+
+class Employe {
+    #nom;
+    #salaire;
+
+    constructor(nom, salaire) {
+        this.#nom = nom;
+        this.#salaire = salaire;
+    }
+
+    getNom() {
+        return this.#nom;
+    }
+
+    getSalaire() {
+        return this.#salaire;
+    }
+
+    calculerBonus() {
+        return 0;
+    }
+
+    calculerSalaireTotal() {
+        return this.getSalaire() + this.calculerBonus();
+    }
+}
+
+class Developpeur extends Employe {
+    constructor(nom, salaire, langage) {
+        super(nom, salaire);
+        this.langage = langage;
+    }
+
+    calculerBonus() {
+        return this.getSalaire() * 0.10;
+    }
+
+    afficherInfos() {
+        document.write('<div class="card">');
+        document.write("<h3>Développeur</h3>");
+        document.write('<div class="info">Nom : ' + this.getNom() + "</div>");
+        document.write('<div class="info">Langage : ' + this.langage + "</div>");
+        document.write('<div class="info">Salaire de base : ' + this.getSalaire() + " FCFA</div>");
+        document.write('<div class="info">Bonus : ' + this.calculerBonus() + " FCFA</div>");
+        document.write('<div class="info"><b>Salaire total : ' + this.calculerSalaireTotal() + " FCFA</b></div>");
+        document.write("</div>");
+    }
+}
+
+class Manager extends Employe {
+    constructor(nom, salaire, equipe) {
+        super(nom, salaire);
+        this.equipe = equipe;
+    }
+
+    calculerBonus() {
+        return this.getSalaire() * 0.20;
+    }
+
+    afficherInfos() {
+        document.write('<div class="card">');
+        document.write("<h3>Manager</h3>");
+        document.write('<div class="info">Nom : ' + this.getNom() + "</div>");
+        document.write('<div class="info">Équipe : ' + this.equipe + "</div>");
+        document.write('<div class="info">Salaire de base : ' + this.getSalaire() + " FCFA</div>");
+        document.write('<div class="info">Bonus : ' + this.calculerBonus() + " FCFA</div>");
+        document.write('<div class="info"><b>Salaire total : ' + this.calculerSalaireTotal() + " FCFA</b></div>");
+        document.write("</div>");
+    }
+}
+
+let employes = [
+    new Developpeur("Moussa", 300000, "JavaScript"),
+    new Manager("Fatou", 500000, "10 personnes")
+];
+
+for(let emp of employes){
+    emp.afficherInfos();
+}
+
+</script>
+
+</body>
+</html>
